@@ -27,7 +27,7 @@ O pipeline já gera as saídas da spec 001 num diretório, mas nada disso chega 
 
 ### R2. Manifesto
 
-- **R2.1** Cada item de `sources` em `manifest.json` ganha `name` (de `sources.yaml`), `observations` (linhas de `observations.parquet` da fonte) e `dropped` (`{"lines": n, "records": n}`, ou `null` quando desconhecido, R1.4).
+- **R2.1** Cada item de `sources` em `manifest.json` ganha `name` (de `sources.yaml`), `observations` (linhas de `observations.parquet` da fonte) e `dropped` (`{"lines": n, "records": n}`, ou `null` quando desconhecido, R1.4, ou quando a fonte entrou só por `variant_links`, sem observações, R6.4).
 - **R2.2** O manifesto ganha `data_license` com o identificador SPDX da licença dos dados, `CC-BY-4.0`.
 - **R2.3** `files` continua descrevendo só as tabelas de dados (observações, índices, `by_country/<CC>.csv` e `variant_links.parquet`), com o mesmo significado. Os arquivos de publicação de R5 não entram em `files`; entram em `SHA256SUMS`.
 - **R2.4** Pela regra da spec 001 (R5), campo novo e arquivo novo na release não mudam o significado de nada: `SCHEMA_VERSION` passa a `1.3.0`.
@@ -62,7 +62,7 @@ O build gera `DATASET_CARD.md`, em inglês (como o README), a partir do manifest
 - **R6.1 Resumo.** Release, `schema_version`, número de observações, de primeiros nomes, de sobrenomes, de países e de ligações entre variantes.
 - **R6.2 Arquivos.** Cada arquivo da release com uma linha de descrição e, para as tabelas, o número de linhas do manifesto.
 - **R6.3 Campos.** Os campos de `given_names` e `family_names`, de `by_country/<CC>.csv`, de `observations.parquet` e de `variant_links.parquet`, com tipo e significado, remetendo às specs 001, 004 e 005.
-- **R6.4 Fontes.** Uma linha por fonte usada: nome, país, `count_type`, licença, limite de supressão, `retrieved`, observações e descartes (linhas e registros, ou "unknown").
+- **R6.4 Fontes.** Uma linha por fonte usada: nome, país, `count_type`, licença, limite de supressão, `retrieved`, observações e descartes (linhas e registros, `0`, `unknown` ou `n/a`). `n/a` marca a fonte sem observações que entrou só por `variant_links`: ela não passa por `ingest_sources`, então não há descarte a contar, e o `manifest.json` segue com `dropped: null` (R2.1). `n/a` só vale quando a release tem contagens de descarte de alguma fonte; sem nenhuma (R1.4, `observations.parquet` antigo), a fonte continua `unknown`, e a lista de limitações não a cita como desconhecida quando é `n/a`.
 - **R6.5 Cobertura.** Uma linha por país de `by_country`: primeiros nomes e sobrenomes (com o `count_type` de cada um) e o intervalo de anos.
 - **R6.6 Supressão.** O ADR 0002 em linguagem de usuário: valores suprimidos são omitidos, o limite de cada fonte está na tabela de fontes, e somas de séries subestimam nomes raros.
 - **R6.7 Limitações conhecidas.** No mínimo: fontes que publicam sem acento (`strips_accents`), listadas pelo nome; fontes de caixa uniforme recapitalizadas (`uniform_case`); total de linhas e registros descartados por nome corrompido (ADR 0007); `group_id` estável só dentro de uma release (spec 001, R3.2); o Wikidata como retrato do QLever na data de `retrieved` da fonte, não da data da release; e `female_share` como estimativa que combina tipos de contagem (spec 001, R3.2). Itens que dependem de uma fonte só aparecem se a fonte estiver na release.
