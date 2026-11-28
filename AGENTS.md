@@ -75,7 +75,7 @@ O disparo manual do workflow (`workflow_dispatch`) é só ensaio, sobre as amost
 
 ## Convenções
 
-- **Autoria e assinatura:** cada pessoa ou agente assina só o próprio trabalho. A identidade `Matheus Breguêz <matbrgz@gmail.com>` e a chave GPG `B6FA8458D5176E83` são exclusivas de commits feitos pelo Matheus. Agente de IA commita com identidade própria (ex.: `git -c user.name="Claude" -c user.email="noreply@anthropic.com" -c commit.gpgsign=false commit`), assinando com chave própria do agente quando houver — nunca com a chave do Matheus nem com `--author` de outra pessoa. A aprovação humana acontece na revisão do PR.
+- **Autoria e assinatura:** cada pessoa ou agente commita com a própria identidade e assina com a própria chave. Ninguém assina nem atribui trabalho usando a identidade ou a chave de outra pessoa. Agente de IA sobrescreve a identidade do `~/.gitconfig` da máquina, que pode ser a do dono (ex.: `git -c user.name="Claude" -c user.email="noreply@anthropic.com" -c commit.gpgsign=false commit`, ou assinando com a chave do próprio agente quando houver). A aprovação humana acontece na revisão do PR.
 - Co-autoria de IA só como trailer no fim da mensagem: `Co-Authored-By: <Agente> <noreply@...>`.
 - Spec-Driven Development: uma spec por feature em `docs/specs/<NNN>-<feature>/` (`spec.md`, `plan.md`, `tasks.md`). A ordem e as dependências ficam em [`docs/specs/ROADMAP.md`](docs/specs/ROADMAP.md). O plano antecede o código.
 - Decisões arquiteturais em ADRs: [`docs/adr/`](docs/adr/) (uma decisão por arquivo).
