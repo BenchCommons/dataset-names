@@ -27,7 +27,7 @@ O pipeline já gera as saídas da spec 001 num diretório, mas nada disso chega 
 
 ### R2. Manifesto
 
-- **R2.1** Cada item de `sources` em `manifest.json` ganha `name` (de `sources.yaml`), `observations` (linhas de `observations.parquet` da fonte) e `dropped` (`{"lines": n, "records": n}`, ou `null` quando desconhecido, R1.4).
+- **R2.1** Cada item de `sources` em `manifest.json` ganha `name` (de `sources.yaml`), `observations` (linhas de `observations.parquet` da fonte) e `dropped` (`{"lines": n, "records": n}`, ou `null` quando desconhecido, R1.4, ou quando a fonte entrou só por `variant_links`, sem observações, R6.4).
 - **R2.2** O manifesto ganha `data_license` com o identificador SPDX da licença dos dados, `CC-BY-4.0`.
 - **R2.3** `files` continua descrevendo só as tabelas de dados (observações, índices, `by_country/<CC>.csv` e `variant_links.parquet`), com o mesmo significado. Os arquivos de publicação de R5 não entram em `files`; entram em `SHA256SUMS`.
 - **R2.4** Pela regra da spec 001 (R5), campo novo e arquivo novo na release não mudam o significado de nada: `SCHEMA_VERSION` passa a `1.3.0`.
